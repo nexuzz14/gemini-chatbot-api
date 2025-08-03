@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neo Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="chatbot-container">
+        <header class="chat-header">
+            <div class="header-content">
+                <div class="bot-avatar">🤖</div>
+                <div class="header-info">
+                    <h1> NEO Assistant</h1>
+                    <span class="status">Online</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="chat-box" id="chatBox">
+            <!-- Pesan akan ditambahkan secara dinamis di sini -->
+        </main>
+
+        <footer class="chat-footer">
+            <form class="chat-form" id="chatForm">
+                <input type="file" id="file-input" hidden> 
+                
+                <div class="input-container">
+                    <button type="button" id="attach-btn" class="attach-btn" title="Lampirkan file">
+                        📎
+                    </button>
+                    <textarea 
+                        id="messageInput" 
+                        class="message-input" 
+                        placeholder="Ketik pesan Anda di sini..." 
+                        rows="1"
+                    ></textarea>
+                    <button type="submit" class="send-btn" title="Kirim pesan">
+                        ✈️
+                    </button>
+                </div>
+            </form>
+        </footer>
+
+        <!-- Template untuk indikator mengetik -->
+        <div class="typing-indicator" id="typingIndicator" style="display: none;">
+            <div class="message-bubble bot-message">
+                <div class="typing-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <script src="script.js"></script>
+</body>
+</html>
