@@ -41,6 +41,17 @@ document.addEventListener("DOMContentLoaded", () => {
             const userMessage = this.userInput.value.trim();
             const file = this.fileInput.files[0];
 
+            if (file && file.type.startsWith('image/')) {
+                const supportedImageTypes = ['image/png', 'image/jpeg', 'image/webp', 'image/heic', 'image/heif'];
+                if (!supportedImageTypes.includes(file.type)) {
+                    // Tampilkan error di chat dan hentikan proses
+                    this.addMessage(`Error: Tipe file gambar "${file.type}" tidak didukung. Silakan gunakan PNG, JPEG, atau WEBP.`, 'bot');
+                    // Reset input file
+                    this.fileInput.value = ''; 
+                    return; // Hentikan eksekusi
+                }
+            }
+
             if (!userMessage && !file) return;
 
             let messageToDisplay = userMessage;

@@ -167,6 +167,14 @@ app.post(
             const messages = JSON.parse(req.body.messages);
             const file = req.file;
 
+            if (file) {
+                const supportedImageTypes = ['image/png', 'image/jpeg', 'image/webp', 'image/heic', 'image/heif'];
+                if (!supportedImageTypes.includes(file.mimetype)) {
+                    // Kirim error yang jelas, jangan sampai crash
+                    return res.status(400).json({ message: `Tipe file tidak didukung oleh server: ${file.mimetype}` });
+                }
+            }
+
             // Guard clause
             if (!messages || messages.length === 0) {
                 return res.status(400).json({ message: "Messages tidak boleh kosong!" });
